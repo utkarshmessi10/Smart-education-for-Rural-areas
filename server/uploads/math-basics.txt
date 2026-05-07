@@ -1,0 +1,13 @@
+# Introduction to Basic Mathematics
+
+## Addition
+Adding numbers means combining them. For example, if you have 2 apples and your friend gives you 3 more apples, you have 2 + 3 = 5 apples.
+
+## Subtraction
+Subtracting means taking away. If you have 5 apples and you eat 2, you have 5 - 2 = 3 apples left.
+
+## Multiplication
+Multiplication is repeated addition. If you have 3 bags and each bag has 4 apples, you have 3 x 4 = 12 apples.
+
+## Division
+Division means splitting into equal parts. If you have 12 apples and you want to share them equally among 4 friends, each friend gets 12 / 4 = 3 apples.

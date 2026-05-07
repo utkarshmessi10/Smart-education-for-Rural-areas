@@ -1,0 +1,92 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  name      String
+  password  String
+  role      String   @default("STUDENT") // STUDENT, TEACHER, ADMIN
+  language  String   @default("en")
+  avatar    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  resources        Resource[]
+  resourceProgress ResourceProgress[]
+  conversations    AIConversation[]
+  announcements    Announcement[]
+  analytics        AnalyticsEvent[]
+}
+
+model Resource {
+  id          String   @id @default(uuid())
+  title       String
+  description String?
+  type        String // VIDEO, NOTES, QUIZ, PDF
+  category    String
+  fileUrl     String
+  fileSize    Int      @default(0)
+  uploadedBy  String
+  uploader    User     @relation(fields: [uploadedBy], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  progress ResourceProgress[]
+}
+
+model ResourceProgress {
+  id           String   @id @default(uuid())
+  userId       String
+  resourceId   String
+  downloaded   Boolean  @default(false)
+  completed    Boolean  @default(false)
+  progress     Int      @default(0)
+  lastAccessed DateTime @default(now())
+  user         User     @relation(fields: [userId], references: [id])
+  resource     Resource @relation(fields: [resourceId], references: [id])
+
+  @@unique([userId, resourceId])
+}
+
+model AIConversation {
+  id        String      @id @default(uuid())
+  userId    String
+  user      User        @relation(fields: [userId], references: [id])
+  title     String      @default("New Chat")
+  messages  AIMessage[]
+  createdAt DateTime    @default(now())
+}
+
+model AIMessage {
+  id             String         @id @default(uuid())
+  conversationId String
+  conversation   AIConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  role           String // user, assistant
+  content        String
+  createdAt      DateTime       @default(now())
+}
+
+model Announcement {
+  id        String   @id @default(uuid())
+  title     String
+  content   String
+  authorId  String
+  author    User     @relation(fields: [authorId], references: [id])
+  createdAt DateTime @default(now())
+}
+
+model AnalyticsEvent {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  type      String // login, resource_view, ai_query, resource_complete
+  metadata  String?  // JSON string
+  createdAt DateTime @default(now())
+}
